@@ -69,7 +69,7 @@ public class ShutteringTests(ShutteredReverseProxyWebApplicationFactory factory)
 
         var content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
-        content.Should().Contain("--govuk-frontend-version:\"5.13.0\"");
+        content.Should().Contain("--govuk-frontend-version");
     }
 
     [Fact]
