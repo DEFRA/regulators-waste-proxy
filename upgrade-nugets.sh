@@ -13,7 +13,7 @@ then
 	dotnet tool install --global dotnet-outdated-tool
 fi
 
-dotnet outdated -u
+dotnet outdated --version-lock Major --upgrade
 
 if git diff --quiet \
   src/ReverseProxy/ReverseProxy.csproj \
