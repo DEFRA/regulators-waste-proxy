@@ -1,28 +1,28 @@
-# Active Dependabot configuration.
 version: 2
 
 updates:
-  # Update NuGet packages
   - package-ecosystem: nuget
     directory: /
     open-pull-requests-limit: 10
-
-    # Group the proxy and test dependencies into shared PRs.
-    groups:
-      proxy:
-        patterns:
-          - 'Yarp.ReverseProxy'
-      testing:
-        patterns:
-          - 'AwesomeAssertions'
-          - 'Microsoft.NET.Test.Sdk'
-          - 'xunit*'
 
     # Schedule run every Monday, local time
     schedule:
       interval: weekly
       time: '10:30'
       timezone: 'Europe/London'
+
+    groups:
+      nuget:
+        applies-to: version-updates
+        patterns:
+          - '*'
+      nuget-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+
+    allow:
+      - dependency-type: direct
 
   # Update GitHub Actions
   - package-ecosystem: github-actions
@@ -33,3 +33,8 @@ updates:
       interval: weekly
       time: '10:30'
       timezone: 'Europe/London'
+
+    groups:
+      github-actions:
+        patterns:
+          - '*'

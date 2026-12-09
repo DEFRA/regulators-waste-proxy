@@ -29,14 +29,14 @@ public class AggregateHealthTests : IntegrationTestBase
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         response.Headers.CacheControl.Should().NotBeNull();
-        response.Headers.CacheControl!.ToString().Should().Be("no-store");
+        response.Headers.CacheControl.ToString().Should().Be("no-store");
 
         var report = await response.Content.ReadFromJsonAsync<AggregateHealthReport>(
             TestContext.Current.CancellationToken
         );
 
         report.Should().NotBeNull();
-        var healthReport = report!;
+        var healthReport = report;
 
         healthReport.Status.Should().Be("Healthy");
         healthReport
