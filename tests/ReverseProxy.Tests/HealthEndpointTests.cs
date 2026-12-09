@@ -34,7 +34,7 @@ public class HealthEndpointTests(ReverseProxyWebApplicationFactory factory)
 
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         response.Headers.CacheControl.Should().NotBeNull();
-        response.Headers.CacheControl!.ToString().Should().Be("no-store");
+        response.Headers.CacheControl.ToString().Should().Be("no-store");
     }
 
     [Fact]
@@ -47,7 +47,7 @@ public class HealthEndpointTests(ReverseProxyWebApplicationFactory factory)
 
         response.StatusCode.Should().Be(HttpStatusCode.ServiceUnavailable);
         response.Headers.CacheControl.Should().NotBeNull();
-        response.Headers.CacheControl!.ToString().Should().Be("no-store");
+        response.Headers.CacheControl.ToString().Should().Be("no-store");
     }
 
     [Fact]
