@@ -18,6 +18,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="../../src/ReverseProxy/appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content
+      Include="../../src/ReverseProxy/appsettings.json"
+      Link="appsettings.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
   </ItemGroup>
 </Project>
