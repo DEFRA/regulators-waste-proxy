@@ -12,15 +12,12 @@ internal static class EndpointRouteBuilderExtensions
         foreach (var page in shutteredPages)
         {
             endpoints
-                .Map(
-                    page.MatchPath,
-                    context =>
-                    {
-                        context.RequestServices.GetRequiredService<IShutteringMetrics>().ResponseReturned(page.RouteId);
+                .Map(page.MatchPath, context =>
+                {
+                    context.RequestServices.GetRequiredService<IShutteringMetrics>().ResponseReturned(page.RouteId);
 
-                        return ShutteringPageRenderer.Write(context, page);
-                    }
-                )
+                    return ShutteringPageRenderer.Write(context, page);
+                })
                 .WithDisplayName($"Shuttering: {page.RouteId}")
                 .WithOrder(-1);
         }
