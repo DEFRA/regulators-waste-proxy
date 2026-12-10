@@ -65,10 +65,8 @@ try
     app.MapAggregateHealth();
     app.MapGet("/", () => Results.Redirect("/dashboard"));
     app.MapMethods("/favicon.ico", [HttpMethods.Get, HttpMethods.Head], () => Results.NoContent());
-    app.MapMethods(
-        "/robots.txt",
-        [HttpMethods.Get, HttpMethods.Head],
-        () => Results.Text("User-agent: *\nDisallow: /\n", "text/plain")
+    app.MapMethods("/robots.txt", [HttpMethods.Get, HttpMethods.Head], () =>
+        Results.Text("User-agent: *\nDisallow: /\n", "text/plain")
     );
     app.MapReverseProxy();
 
