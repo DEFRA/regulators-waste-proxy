@@ -1,0 +1,29 @@
+<Project>
+  <!-- Central Package Management: every NuGet version for the solution lives here.
+       https://learn.microsoft.com/nuget/consume-packages/central-package-management -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup Label="Direct dependencies">
+    <PackageVersion Include="Amazon.CloudWatch.EMF" Version="2.2.0" />
+    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageVersion Include="Elastic.CommonSchema.Serilog" Version="9.0.0" />
+    <PackageVersion Include="Elastic.Serilog.Enrichers.Web" Version="9.0.0" />
+    <PackageVersion Include="GovUk.Frontend.AspNetCore" Version="3.5.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.HeaderPropagation" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" />
+    <PackageVersion Include="Serilog.Enrichers.ClientInfo" Version="3.0.0" />
+    <PackageVersion Include="Serilog.Enrichers.Environment" Version="3.0.1" />
+    <PackageVersion Include="Serilog.Enrichers.Thread" Version="4.0.0" />
+    <PackageVersion Include="Serilog.Settings.Configuration" Version="11.0.1" />
+    <PackageVersion Include="Serilog.Sinks.Async" Version="2.2.0" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
+  </ItemGroup>
+
+</Project>

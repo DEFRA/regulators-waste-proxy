@@ -17,6 +17,7 @@ COPY .config/dotnet-tools.json .config/dotnet-tools.json
 COPY .csharpierrc .csharpierrc
 COPY .editorconfig .editorconfig
 COPY Directory.Build.props Directory.Build.props
+COPY Directory.Packages.props Directory.Packages.props
 COPY src/ReverseProxy/ReverseProxy.csproj src/ReverseProxy/ReverseProxy.csproj
 
 RUN dotnet tool restore

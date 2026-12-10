@@ -15,11 +15,7 @@ fi
 
 dotnet outdated --version-lock Major --upgrade
 
-if git diff --quiet \
-  src/ReverseProxy/ReverseProxy.csproj \
-  tests/ReverseProxy.Tests/ReverseProxy.Tests.csproj \
-  tests/ReverseProxy.IntegrationTests/ReverseProxy.IntegrationTests.csproj \
-  ; then
+if git diff --quiet Directory.Packages.props; then
   echo "No package updates available, nothing to do"
   exit 0
 fi
@@ -28,8 +24,5 @@ echo "Running regression tests..."
 dotnet test
 
 echo "Committing upgrades..."
-git commit --include \
---include src/ReverseProxy/ReverseProxy.csproj \
---include tests/ReverseProxy.Tests/ReverseProxy.Tests.csproj \
---include tests/ReverseProxy.IntegrationTests/ReverseProxy.IntegrationTests.csproj \
+git commit --include Directory.Packages.props \
 --message "chore: Dependency upgrades (nuget)"
